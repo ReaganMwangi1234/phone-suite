@@ -33,21 +33,30 @@ phone-suite/
 - Node.js 20+ and [pnpm](https://pnpm.io/)
 - Docker + Docker Compose (optional, for the containerized stack)
 
-## Setup
+## Setup (Windows — dead simple)
 
-**One command (Windows)** — installs uv/pnpm if missing, installs all deps, and
-creates `.env`:
+After cloning, just **double-click `scripts\setup.bat`** (or run the line below).
+It installs Python/Node (via winget) if missing, installs uv + pnpm, installs all
+dependencies, and creates `.env` — safe to re-run.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
-Or manually:
+Then **double-click `scripts\start.bat`** to launch the backend + frontend and open
+the app, or start them manually:
+
+```powershell
+uv run uvicorn api.main:app --reload   # backend  -> http://localhost:8000
+pnpm --dir web dev                     # frontend -> http://localhost:5173
+```
+
+### Manual setup (macOS / Linux, or if you prefer)
 
 ```bash
-uv sync                  # Python deps (core/api/cli + dev tools)
-cp .env.example .env      # then fill in values (or use the Settings page)
-pnpm --dir web install    # web deps
+uv sync                 # Python deps (core/api/cli + dev tools)
+cp .env.example .env     # then fill in values (or use the Settings page)
+pnpm --dir web install   # web deps
 ```
 
 ## Run
