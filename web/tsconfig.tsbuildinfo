@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/parse.ts","./src/types.ts","./src/vite-env.d.ts","./src/components/dispositionbadge.tsx","./src/components/filedrop.tsx","./src/components/resultstable.tsx","./src/components/singlecheck.tsx","./src/components/tierselector.tsx"],"errors":true,"version":"5.9.3"}

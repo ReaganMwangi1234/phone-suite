@@ -1,0 +1,12 @@
+.venv/
+**/node_modules/
+web/dist/
+**/__pycache__/
+*.db
+runtime_settings.json
+appinfo.log
+.git/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

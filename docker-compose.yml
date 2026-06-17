@@ -1,0 +1,28 @@
+# Runs the FastAPI API and the React/Vite web app for the POC.
+# `docker compose up` -> API on :8000, web on :5173.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      # Point the browser app at the API (override per deployment).
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - api

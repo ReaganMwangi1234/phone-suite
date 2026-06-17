@@ -1,0 +1,80 @@
+[project]
+name = "phone-suite"
+version = "0.1.0"
+description = "Phone validation + AI calling POC — shared core, FastAPI API, and Typer CLI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "typer>=0.12",
+    "rich>=13",
+    "python-dotenv>=1.0",
+    "phonenumbers>=8.13",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "sqlalchemy>=2.0",
+    "pydantic-settings>=2.2",
+    "python-multipart>=0.0.9",
+    "twilio>=9.0",
+    "anthropic>=0.40",
+    "cryptography>=42",
+    "psycopg[binary]>=3.1",
+    "pyodbc>=5.0",
+]
+
+# `pn` console-script entry point for the CLI.
+[project.scripts]
+pn = "cli.pn:app"
+
+# uv-managed dev tooling. uv installs the `dev` group automatically for `uv run`.
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Single pyproject exposes three top-level packages: core, api, cli.
+[tool.hatch.build.targets.wheel]
+packages = ["core", "api", "cli"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+# Typer and FastAPI both put marker calls in parameter defaults by design.
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "typer.Argument",
+    "typer.Option",
+    "fastapi.Depends",
+    "fastapi.File",
+    "fastapi.Form",
+    "fastapi.Query",
+    "fastapi.Body",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+exclude = ["web", "build"]
+
+# Third-party libs without type stubs; don't fail strict mode on them.
+[[tool.mypy.overrides]]
+module = ["pandas", "twilio.*", "pyodbc"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
